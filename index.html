@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUDES, toolkit desainer di browser</title>
+  <meta name="description" content="Sepuluh tools desainer di browser: palet, kontras, gradien, color studio, design QA, image studio, presentation board, reference board, social size, dan typography. Semua berjalan lokal.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="topbar">
+    <div class="topbar-inner wrap">
+      <a class="brand" href="#panel-palette" aria-label="BUDES, beranda">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="4" height="16" rx="1.5"></rect>
+          <rect x="10" y="4" width="4" height="16" rx="1.5"></rect>
+          <rect x="18" y="4" width="4" height="16" rx="1.5"></rect>
+        </svg>
+        <span class="brand-name">BUDES</span>
+      </a>
+
+      <p class="topbar-note">Berjalan di browser</p>
+    </div>
+
+    <div class="topbar-tools wrap">
+      <div class="toolnav" role="tablist" aria-label="Pilih alat">
+        <button class="tooltab" type="button" role="tab" id="tab-palette" data-tool="palette" aria-selected="true" aria-controls="panel-palette">Palet</button>
+        <button class="tooltab" type="button" role="tab" id="tab-contrast" data-tool="contrast" aria-selected="false" aria-controls="panel-contrast">Kontras</button>
+        <button class="tooltab" type="button" role="tab" id="tab-gradient" data-tool="gradient" aria-selected="false" aria-controls="panel-gradient">Gradien</button>
+        <button class="tooltab" type="button" role="tab" id="tab-color-studio" data-tool="color-studio" aria-selected="false" aria-controls="panel-color-studio">Color Studio</button>
+        <button class="tooltab" type="button" role="tab" id="tab-design-qa" data-tool="design-qa" aria-selected="false" aria-controls="panel-design-qa">Design QA</button>
+        <button class="tooltab" type="button" role="tab" id="tab-image-studio" data-tool="image-studio" aria-selected="false" aria-controls="panel-image-studio">Image Studio</button>
+        <button class="tooltab" type="button" role="tab" id="tab-presentation-board" data-tool="presentation-board" aria-selected="false" aria-controls="panel-presentation-board">Presentation Board</button>
+        <button class="tooltab" type="button" role="tab" id="tab-reference-board" data-tool="reference-board" aria-selected="false" aria-controls="panel-reference-board">Reference Board</button>
+        <button class="tooltab" type="button" role="tab" id="tab-social-size-guide" data-tool="social-size-guide" aria-selected="false" aria-controls="panel-social-size-guide">Social Size</button>
+        <button class="tooltab" type="button" role="tab" id="tab-typography-helper" data-tool="typography-helper" aria-selected="false" aria-controls="panel-typography-helper">Typography</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <p class="noscript">Alat ini memerlukan JavaScript untuk berjalan.</p>
+    </noscript>
+
+    <section class="panel" id="panel-palette" role="tabpanel" aria-labelledby="tab-palette" tabindex="0">
+      <div class="panel-head">
+        <p class="eyebrow">Check palet</p>
+        <h1>Palet warna</h1>
+        <p>Mulai dari satu warna, pilih polanya, lalu klik swatch untuk menyalin.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls">
+          <div class="control-group">
+            <label class="field-label" for="base-color">Warna dasar</label>
+            <div class="color-row">
+              <input type="color" id="base-color" value="#d9553b">
+              <input class="hex-input" type="text" id="base-hex" value="#D9553B" aria-label="Kode hex warna dasar" spellcheck="false" maxlength="7">
+            </div>
+          </div>
+
+          <fieldset class="control-group">
+            <legend class="field-label">Jumlah warna</legend>
+            <div class="count-grid">
+              <label class="count"><input type="radio" name="count" value="2"><span>2</span></label>
+              <label class="count"><input type="radio" name="count" value="3"><span>3</span></label>
+              <label class="count"><input type="radio" name="count" value="5" checked><span>5</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="control-group">
+            <legend class="field-label">Pola palet</legend>
+            <div class="mode-grid">
+              <label class="mode"><input type="radio" name="mode" value="analog" checked><span>Analog</span></label>
+              <label class="mode"><input type="radio" name="mode" value="komplemen"><span>Komplemen</span></label>
+              <label class="mode"><input type="radio" name="mode" value="triad"><span>Triad</span></label>
+              <label class="mode"><input type="radio" name="mode" value="monokrom"><span>Monokrom</span></label>
+              <label class="mode mode-wide"><input type="radio" name="mode" value="split"><span>Split komplemen</span></label>
+            </div>
+          </fieldset>
+
+          <button class="btn btn-primary btn-block" type="button" id="copy-all">Salin semua</button>
+        </div>
+
+        <div class="palette-stage">
+          <div class="palette" id="palette"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-contrast" role="tabpanel" aria-labelledby="tab-contrast" tabindex="0" hidden>
+      <div class="panel-head">
+        <p class="eyebrow">Check Kontras</p>
+        <h1>Kontras teks</h1>
+        <p>Cek rasio antara warna teks dan latar terhadap standar WCAG.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls">
+          <div class="control-group">
+            <label class="field-label" for="bg-color">Latar</label>
+            <div class="color-row">
+              <input type="color" id="bg-color" value="#f4f1ea">
+              <input class="hex-input" type="text" id="bg-hex" value="#F4F1EA" aria-label="Kode hex warna latar" spellcheck="false" maxlength="7">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="fg-color">Teks</label>
+            <div class="color-row">
+              <input type="color" id="fg-color" value="#1c1b19">
+              <input class="hex-input" type="text" id="fg-hex" value="#1C1B19" aria-label="Kode hex warna teks" spellcheck="false" maxlength="7">
+            </div>
+          </div>
+
+          <p class="hint">Teks normal butuh 4,5:1 untuk AA dan 7:1 untuk AAA. Teks besar butuh 3:1 dan 4,5:1.</p>
+        </div>
+
+        <div class="result">
+          <div class="result-top">
+            <span class="result-label">Rasio kontras</span>
+            <output class="result-value" id="contrast-value" for="bg-color fg-color">14,4:1</output>
+          </div>
+          <p class="result-summary" id="contrast-summary">Lulus semua tingkat, termasuk AAA.</p>
+
+          <div class="levels" id="contrast-levels">
+            <div class="level-row">
+              <span class="level-name">Teks normal</span>
+              <span class="level-standard">4,5:1 dan 7:1</span>
+              <span class="level-status" id="status-normal">Lulus</span>
+            </div>
+            <div class="level-row">
+              <span class="level-name">Teks besar</span>
+              <span class="level-standard">3:1 dan 4,5:1</span>
+              <span class="level-status" id="status-large">Lulus</span>
+            </div>
+          </div>
+
+          <div class="preview" id="contrast-preview">
+            <h2>Judul contoh</h2>
+            <p>Contoh kalimat untuk membaca apakah teks tetap jelas di atas latar ini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-gradient" role="tabpanel" aria-labelledby="tab-gradient" tabindex="0" hidden>
+      <div class="panel-head">
+        <p class="eyebrow">Check Gradient</p>
+        <h1>Gradien CSS</h1>
+        <p>Campurkan dua warna dan pilih sudutnya, lalu salin kode gradiennya.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="controls">
+          <div class="control-group">
+            <label class="field-label" for="grad-a">Warna awal</label>
+            <div class="color-row">
+              <input type="color" id="grad-a" value="#d9553b">
+              <input class="hex-input" type="text" id="grad-a-hex" value="#D9553B" aria-label="Kode hex warna awal" spellcheck="false" maxlength="7">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="grad-b">Warna akhir</label>
+            <div class="color-row">
+              <input type="color" id="grad-b" value="#2f5d62">
+              <input class="hex-input" type="text" id="grad-b-hex" value="#2F5D62" aria-label="Kode hex warna akhir" spellcheck="false" maxlength="7">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="grad-angle">Sudut <output id="angle-out" for="grad-angle">90°</output></label>
+            <input type="range" id="grad-angle" min="0" max="360" value="90">
+          </div>
+
+          <div class="preset-row" role="group" aria-label="Sudut presets">
+            <button class="btn btn-ghost" type="button" data-angle="90">Horizontal</button>
+            <button class="btn btn-ghost" type="button" data-angle="180">Vertikal</button>
+            <button class="btn btn-ghost" type="button" data-angle="135">Diagonal</button>
+          </div>
+
+          <button class="btn btn-ghost btn-block" type="button" id="copy-css">Salin CSS</button>
+        </div>
+
+        <div class="gradient-stage">
+          <div class="gradient-preview" id="gradient-preview"></div>
+          <div class="code-box">
+            <code id="gradient-code">linear-gradient(90deg, #D9553B, #2F5D62)</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel tool-panel" id="panel-color-studio" role="tabpanel" aria-labelledby="tab-color-studio" tabindex="0" hidden>
+      <div class="tool-frame" data-src="toolkit/color-studio.html" data-title="Color Studio"></div>
+    </section>
+
+    <section class="panel tool-panel" id="panel-design-qa" role="tabpanel" aria-labelledby="tab-design-qa" tabindex="0" hidden>
+      <div class="tool-frame" data-src="toolkit/design-qa.html" data-title="Design QA"></div>
+    </section>
+
+    <section class="panel tool-panel" id="panel-image-studio" role="tabpanel" aria-labelledby="tab-image-studio" tabindex="0" hidden>
+      <div class="tool-frame" data-src="toolkit/image-studio.html" data-title="Image Studio"></div>
+    </section>
+
+    <section class="panel tool-panel" id="panel-presentation-board" role="tabpanel" aria-labelledby="tab-presentation-board" tabindex="0" hidden>
+      <div class="tool-frame" data-src="toolkit/presentation-board.html" data-title="Presentation Board"></div>
+    </section>
+
+    <section class="panel tool-panel" id="panel-reference-board" role="tabpanel" aria-labelledby="tab-reference-board" tabindex="0" hidden>
+      <div class="tool-frame" data-src="toolkit/reference-board.html" data-title="Reference Board"></div>
+    </section>
+
+    <section class="panel tool-panel" id="panel-social-size-guide" role="tabpanel" aria-labelledby="tab-social-size-guide" tabindex="0" hidden>
+      <div class="tool-frame" data-src="toolkit/social-size-guide.html" data-title="Social Size Guide"></div>
+    </section>
+
+    <section class="panel tool-panel" id="panel-typography-helper" role="tabpanel" aria-labelledby="tab-typography-helper" tabindex="0" hidden>
+      <div class="tool-frame" data-src="toolkit/typography-helper.html" data-title="Typography Helper"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+      <div class="footer-inner wrap">
+        <div class="footer-brand">
+          <a class="brand" href="#palette" aria-label="BUDES, beranda">
+            <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="4" height="16" rx="1.5"></rect>
+              <rect x="10" y="4" width="4" height="16" rx="1.5"></rect>
+              <rect x="18" y="4" width="4" height="16" rx="1.5"></rect>
+            </svg>
+            <span class="brand-name">BUDES</span>
+          </a>
+          <p>Toolkit desainer di browser. Sepuluh alat, tanpa pengunggahan.</p>
+        </div>
+        <nav class="footer-links" aria-label="Alat">
+          <a href="#palette">Palet</a>
+          <a href="#contrast">Kontras</a>
+          <a href="#gradient">Gradien</a>
+        </nav>
+        <div class="footer-meta">
+          <span>Berjalan di browser</span>
+          <span>© 2026 BUDES</span>
+        </div>
+      </div>
+    </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

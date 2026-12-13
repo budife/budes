@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design QA · BUDES</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="design-qa.css">
+<meta name="description" content="Cek ukuran, rasio, format, ukuran file, dan nama file sebelum tayang.">
+  <link rel="stylesheet" href="focus.css">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../budes-tool.css?v=2">
+</head>
+<body>
+  <main class="qa-app">
+    <header class="topbar">
+  <div class="topbar-inner wrap">
+    <a class="brand" href="../index.html" target="_top" aria-label="BUDES, beranda">
+      <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="4" width="4" height="16" rx="1.5"></rect>
+        <rect x="10" y="4" width="4" height="16" rx="1.5"></rect>
+        <rect x="18" y="4" width="4" height="16" rx="1.5"></rect>
+      </svg>
+      <span class="brand-name">BUDES</span>
+    </a>
+    <p class="topbar-note">Design QA</p>
+    <nav class="topbar-tools" aria-label="Navigasi alat">
+      <div class="toolnav">
+        <a class="tooltab" href="../index.html" target="_top">Home</a>
+      </div>
+    </nav>
+  </div>
+</header>
+    <div class="qa-layout">
+      <section class="qa-main">
+        <div class="qa-title"><div><p class="eyebrow">CHECK ASSETS</p><h1>Design QA</h1></div><p>Check your assets before delivery. Nothing leaves your browser.</p></div>
+        <div class="qa-columns">
+          <div class="qa-controls">
+            <label class="qa-drop" for="qa-input"><span class="upload-symbol">↑</span><strong>Drop assets here</strong><small>PNG, JPG, or WebP · multiple files supported</small><span class="choose-button">Choose Files</span></label>
+            <input id="qa-input" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+            <div id="qa-summary" class="qa-summary">No assets selected</div>
+            <div class="qa-options"><div class="field"><label for="qa-preset">Target preset</label><select id="qa-preset"><option value="instagram-square">Instagram Square · 1080 × 1080</option><option value="instagram-portrait">Instagram Portrait · 1080 × 1350</option><option value="story">Story / Reels · 1080 × 1920</option><option value="linkedin">LinkedIn · 1200 × 627</option><option value="presentation">Presentation · 1920 × 1080</option><option value="a4">A4 · 2480 × 3508</option><option value="custom">Custom</option></select></div><div id="qa-custom" class="custom-fields" hidden><div class="field"><label for="qa-width">Width</label><input id="qa-width" type="number" min="1" value="1080"></div><div class="field"><label for="qa-height">Height</label><input id="qa-height" type="number" min="1" value="1080"></div></div><div class="field"><label for="qa-max-size">Max file size <output id="qa-size-value">8 MB</output></label><input id="qa-max-size" type="range" min="1" max="25" value="8"></div></div>
+            <div class="qa-actions"><button id="qa-check" class="primary-button" disabled>Run QA Check</button><button id="qa-clear" class="secondary-button">Clear</button></div>
+          </div>
+          <section class="qa-results"><div class="qa-results-head"><div><p class="eyebrow">REPORT</p><h2>Results</h2></div><button id="qa-export" class="export-button" disabled>Export CSV</button></div><div id="qa-list" class="qa-list"><div class="empty-state">Your QA results will appear here.</div></div></section>
+        </div>
+      </section>
+    </div>
+  <footer class="site-footer">
+  <div class="footer-inner wrap">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" target="_top" aria-label="BUDES, beranda">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="4" height="16" rx="1.5"></rect>
+          <rect x="10" y="4" width="4" height="16" rx="1.5"></rect>
+          <rect x="18" y="4" width="4" height="16" rx="1.5"></rect>
+        </svg>
+        <span class="brand-name">BUDES</span>
+      </a>
+      <p>Toolkit desainer di browser.</p>
+    </div>
+    <nav class="footer-links" aria-label="Alat">
+      <a href="../index.html" target="_top">Home</a>
+      <a href="../index.html#palette" target="_top">Palet</a>
+    </nav>
+    <div class="footer-meta">
+      <span>Berjalan di browser</span>
+      <span>© 2026 BUDES</span>
+    </div>
+  </div>
+</footer>
+    </main>
+  <script src="design-qa.js" defer></script>
+<script data-drag-drop-helper>
+(function(){
+  var input=document.getElementById("qa-input");
+  var zone=document.querySelector(".qa-drop");
+  if(!input||!zone)return;
+  function handle(files){ try{input.files=files;}catch(e){} input.dispatchEvent(new Event("change"));} 
+  ["dragenter","dragover"].forEach(function(ev){zone.addEventListener(ev,function(e){e.preventDefault();zone.classList.add("dragging");});});
+  ["dragleave","drop"].forEach(function(ev){zone.addEventListener(ev,function(e){e.preventDefault();zone.classList.remove("dragging");});});
+  zone.addEventListener("drop",function(e){e.preventDefault();zone.classList.remove("dragging");if(e.dataTransfer&&e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+})();
+</script>
+<script>
+  if (window.top !== window) {
+    document.documentElement.classList.add('is-embedded');
+    document.querySelectorAll('header.topbar, footer.site-footer').forEach((el) => { el.style.display = 'none'; });
+  }
+</script>
+</body>
+</html>

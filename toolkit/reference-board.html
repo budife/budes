@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Board · BUDES</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="reference-board.css">
+<meta name="description" content="Kumpulkan tangkapan layar dan catatan sumber dalam satu papan.">
+  <link rel="stylesheet" href="focus.css">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../budes-tool.css?v=2">
+</head>
+<body>
+  <main class="ref-app">
+    <header class="topbar">
+  <div class="topbar-inner wrap">
+    <a class="brand" href="../index.html" target="_top" aria-label="BUDES, beranda">
+      <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="4" width="4" height="16" rx="1.5"></rect>
+        <rect x="10" y="4" width="4" height="16" rx="1.5"></rect>
+        <rect x="18" y="4" width="4" height="16" rx="1.5"></rect>
+      </svg>
+      <span class="brand-name">BUDES</span>
+    </a>
+    <p class="topbar-note">Reference Board</p>
+    <nav class="topbar-tools" aria-label="Navigasi alat">
+      <div class="toolnav">
+        <a class="tooltab" href="../index.html" target="_top">Home</a>
+      </div>
+    </nav>
+  </div>
+</header>
+    <div class="ref-layout">
+      <section class="ref-main">
+        <div class="ref-title"><div><p class="eyebrow">CHECK REFERENCES</p><h1>Reference Board</h1></div><p>Import screenshots from Website Screenshot, add context, and build a clean reference board.</p></div>
+        <div class="ref-columns">
+          <div class="ref-controls"><label class="ref-drop" for="ref-input"><span class="upload-symbol">↑</span><strong>Drop screenshots here</strong><small>PNG, JPG, or WebP · multiple files supported</small><span class="choose-button">Choose Images</span></label><input id="ref-input" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><div id="ref-summary" class="ref-summary">No screenshots selected</div><div class="ref-options"><div class="field"><label for="ref-title">Board title</label><input id="ref-title" placeholder="Reference board"></div><div class="field"><label for="ref-subtitle">Subtitle</label><input id="ref-subtitle" placeholder="Optional project or campaign"></div><div class="field"><label for="ref-columns">Columns</label><select id="ref-columns"><option value="1">1 column</option><option value="2" selected>2 columns</option><option value="3">3 columns</option></select></div><div class="field"><label for="ref-background">Background</label><input id="ref-background" class="color-input" type="color" value="#17212b"></div><label class="check-field"><input id="show-details" type="checkbox" checked> Show source details</label></div><div id="ref-details" class="ref-details"><p class="eyebrow">SELECTED REFERENCE</p><div class="field"><label for="ref-url">Source URL</label><input id="ref-url" placeholder="https://example.com"></div><div class="field"><label for="ref-note">Note</label><textarea id="ref-note" rows="3" placeholder="What do you like about this reference?"></textarea></div><button id="save-details" class="small-button">Save details</button></div><div class="ref-actions"><button id="export-png" class="primary-button" disabled>Export PNG</button><button id="export-pdf" class="secondary-button" disabled>Export PDF</button><button id="clear" class="secondary-button">Clear</button></div></div>
+          <section class="ref-preview"><div class="preview-head"><div><p class="eyebrow">PREVIEW</p><h2 id="ref-count">0 references</h2></div><span>Local board</span></div><div id="ref-stage" class="ref-stage"><div class="ref-empty">Import screenshots to build your board.</div></div></section>
+        </div>
+      </section>
+    </div>
+  <footer class="site-footer">
+  <div class="footer-inner wrap">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" target="_top" aria-label="BUDES, beranda">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="4" height="16" rx="1.5"></rect>
+          <rect x="10" y="4" width="4" height="16" rx="1.5"></rect>
+          <rect x="18" y="4" width="4" height="16" rx="1.5"></rect>
+        </svg>
+        <span class="brand-name">BUDES</span>
+      </a>
+      <p>Toolkit desainer di browser.</p>
+    </div>
+    <nav class="footer-links" aria-label="Alat">
+      <a href="../index.html" target="_top">Home</a>
+      <a href="../index.html#palette" target="_top">Palet</a>
+    </nav>
+    <div class="footer-meta">
+      <span>Berjalan di browser</span>
+      <span>© 2026 BUDES</span>
+    </div>
+  </div>
+</footer>
+    </main>
+  <script src="libs/html-to-image.min.js" defer></script><script src="libs/pdf-lib.min.js" defer></script><script src="reference-board.js" defer></script>
+<script data-drag-drop-helper>
+(function(){
+  var input=document.getElementById("ref-input");
+  var zone=document.querySelector(".ref-drop");
+  if(!input||!zone)return;
+  function handle(files){ try{input.files=files;}catch(e){} input.dispatchEvent(new Event("change"));} 
+  ["dragenter","dragover"].forEach(function(ev){zone.addEventListener(ev,function(e){e.preventDefault();zone.classList.add("dragging");});});
+  ["dragleave","drop"].forEach(function(ev){zone.addEventListener(ev,function(e){e.preventDefault();zone.classList.remove("dragging");});});
+  zone.addEventListener("drop",function(e){e.preventDefault();zone.classList.remove("dragging");if(e.dataTransfer&&e.dataTransfer.files.length)handle(e.dataTransfer.files);});
+})();
+</script>
+<script>
+  if (window.top !== window) {
+    document.documentElement.classList.add('is-embedded');
+    document.querySelectorAll('header.topbar, footer.site-footer').forEach((el) => { el.style.display = 'none'; });
+  }
+</script>
+</body>
+</html>
