@@ -1,0 +1,37 @@
+# BUDES
+
+Toolkit desainer berbasis browser: palet, kontras, gradien, color studio, design QA, image studio, presentation board, reference board, social size, dan typography. Semua berjalan lokal di browser; tanpa upload.
+
+## Tools
+
+- **Palet** — pilih warna, bangun palet, generate shade/tint, salin CSS.
+- **Kontras** — cek rasio teks/lantar terhadap WCAG.
+- **Gradien** — buat gradien CSS dari dua warna.
+- **Color Studio** — picker, palette, shade/tint, ekstraksi warna dari gambar.
+- **Design QA** — cek konsistensi desain (spacing, typography, color token).
+- **Image Studio** — crop/resize/filter dan ekspor gambar.
+- **Presentation Board** — susun slide/board desain.
+- **Reference Board** — kumpulkan referensi visual.
+- **Social Size** — ukuran dan preset untuk media sosial.
+- **Typography** — pasang font, ukuran, line-height, dan spacing.
+
+## Run
+
+Buka `index.html` langsung, atau serve folder ini:
+
+```bash
+python -m http.server 8765
+```
+
+Lalu buka `http://127.0.0.1:8765/`.
+
+## Structure
+
+- `index.html`, `styles.css`, `app.js`, `budes-tool.css` — shell utama.
+- `toolkit/` — halaman tool, CSS/JS masing-masing, dan `libs/` untuk pdf-lib/html-to-image.
+- `toolkit/focus.css` — fokus ring.
+
+## Notes
+
+- Static, no build step.
+- Tools berjalan di browser; file gambar tidak diunggah ke server.
