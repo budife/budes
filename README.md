@@ -27,9 +27,10 @@ Lalu buka `http://127.0.0.1:8765/`.
 
 ## Structure
 
-- `index.html`, `styles.css`, `app.js`, `budes-tool.css` — shell utama.
-- `toolkit/` — halaman tool, CSS/JS masing-masing, dan `libs/` untuk pdf-lib/html-to-image.
-- `toolkit/focus.css` — fokus ring.
+- `index.html`, `styles.css`, `app.js` — shell utama.
+- `toolkit/` — halaman tool, CSS/JS masing-masing.
+- `budes-tool.css`, `toolkit/focus.css` — shared styles untuk halaman tool.
+- `toolkit/libs/` — pdf-lib/html-to-image.
 
 ## Notes
 
