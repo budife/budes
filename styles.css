@@ -560,6 +560,10 @@ input[type="color"]::-moz-color-swatch {
   margin-top: 0;
 }
 
+#copy-all {
+  margin-top: var(--space-md);
+}
+
 .preset-row {
   display: flex;
   flex-wrap: wrap;
