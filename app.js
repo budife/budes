@@ -338,6 +338,7 @@ const angleOut = $('#angle-out');
 const gradientPreview = $('#gradient-preview');
 const gradientCode = $('#gradient-code');
 const copyCss = $('#copy-css');
+const downloadPng = $('#download-png');
 
 function gradientCSS() {
   const start = normalizeHex(gradAHex.value) || gradA.value;
@@ -366,6 +367,57 @@ $$('[data-angle]').forEach((button) => {
 copyCss.addEventListener('click', () => {
   copyText(gradientCSS(), 'CSS gradien disalin');
 });
+
+const RATIOS = {
+  '16:9': { width: 1920, height: 1080 },
+  '1:1': { width: 1080, height: 1080 },
+  '9:16': { width: 1080, height: 1920 }
+};
+let selectedRatio = RATIOS['16:9'];
+
+$$('[data-ratio]').forEach((button) => {
+  button.addEventListener('click', () => {
+    selectedRatio = RATIOS[button.dataset.ratio];
+    $$('[data-ratio]').forEach((item) => {
+      item.setAttribute('aria-pressed', String(item === button));
+    });
+  });
+});
+
+function downloadGradientPNG() {
+  const start = (normalizeHex(gradAHex.value) || gradA.value).toUpperCase();
+  const end = (normalizeHex(gradBHex.value) || gradB.value).toUpperCase();
+  const deg = Number(angle.value);
+  const canvas = document.createElement('canvas');
+  canvas.width = selectedRatio.width;
+  canvas.height = selectedRatio.height;
+  const ctx = canvas.getContext('2d');
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  const diagonal = Math.hypot(canvas.width, canvas.height);
+  const radians = (deg * Math.PI) / 180;
+  const dx = Math.sin(radians);
+  const dy = Math.cos(radians);
+  const gradient = ctx.createLinearGradient(
+    centerX - (dx * diagonal) / 2,
+    centerY - (dy * diagonal) / 2,
+    centerX + (dx * diagonal) / 2,
+    centerY + (dy * diagonal) / 2
+  );
+  gradient.addColorStop(0, start);
+  gradient.addColorStop(1, end);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const link = document.createElement('a');
+  link.download = `gradien-${start.replace('#', '')}-${end.replace('#', '')}-${deg}deg.png`;
+  link.href = canvas.toDataURL('image/png');
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+downloadPng.addEventListener('click', downloadGradientPNG);
 
 updateGradient();
 

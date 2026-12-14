@@ -564,6 +564,16 @@ input[type="color"]::-moz-color-swatch {
   margin-top: var(--space-md);
 }
 
+#download-png {
+  margin-top: var(--space-sm);
+}
+
+.preset-row .btn[aria-pressed="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-board-type);
+}
+
 .preset-row {
   display: flex;
   flex-wrap: wrap;
