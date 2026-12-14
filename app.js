@@ -397,7 +397,8 @@ function downloadGradientPNG() {
   const diagonal = Math.hypot(canvas.width, canvas.height);
   const radians = (deg * Math.PI) / 180;
   const dx = Math.sin(radians);
-  const dy = Math.cos(radians);
+  // CSS 0deg points up; canvas y grows downward, so flip the y component.
+  const dy = -Math.cos(radians);
   const gradient = ctx.createLinearGradient(
     centerX - (dx * diagonal) / 2,
     centerY - (dy * diagonal) / 2,
