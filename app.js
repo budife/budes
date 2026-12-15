@@ -534,6 +534,13 @@ if (isWeb) {
   window.addEventListener('popstate', () => {
     showTool(toolFromPathname(location.pathname) || 'palette', false);
   });
+  window.addEventListener('hashchange', () => {
+    const name = toolNames.includes(location.hash.slice(1)) ? location.hash.slice(1) : null;
+    if (name && !toolFromPathname(location.pathname)) {
+      history.replaceState(null, '', `./${name}`);
+      showTool(name, false);
+    }
+  });
 } else {
   window.addEventListener('hashchange', () => {
     const name = location.hash.slice(1);
