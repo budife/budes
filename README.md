@@ -27,8 +27,8 @@ Lalu buka `http://127.0.0.1:8765/`.
 
 ## Structure
 
-- `index.html`, `styles.css`, `app.js` — shell utama.
-- `toolkit/` — halaman tool, CSS/JS masing-masing.
+- `index.html`, `styles.css`, `app.js`, `404.html`, `favicon.svg` — shell dan pendukung.
+- `toolkit/<tool>/index.html` + `<tool>.css`/`.js` — satu folder per tool.
 - `budes-tool.css`, `toolkit/focus.css` — shared styles untuk halaman tool.
 - `toolkit/libs/` — pdf-lib/html-to-image.
 
