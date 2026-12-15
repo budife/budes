@@ -467,6 +467,8 @@ function ensureToolFrame(panel) {
   host.appendChild(frame);
 }
 
+const isWeb = location.protocol !== 'file:';
+
 function showTool(name, updateHash = true) {
   if (!toolNames.includes(name)) name = 'palette';
 
@@ -486,7 +488,9 @@ function showTool(name, updateHash = true) {
   const activePanel = panels.find((panel) => panel.id === `panel-${name}`);
   if (activePanel) ensureToolFrame(activePanel);
 
-  if (updateHash) history.replaceState(null, '', `#${name}`);
+  if (!updateHash) return;
+  if (isWeb) history.pushState(null, '', `./${name}`);
+  else history.replaceState(null, '', `#${name}`);
 }
 
 tabs.forEach((tab) => {
@@ -515,20 +519,72 @@ tabs.forEach((tab) => {
   });
 });
 
-window.addEventListener('hashchange', () => {
-  const name = location.hash.slice(1);
-  if (toolNames.includes(name)) showTool(name, false);
-});
+function toolFromPathname(pathname) {
+  const segments = pathname.split('/').filter(Boolean);
+  const name = segments[segments.length - 1];
+  return toolNames.includes(name) ? name : null;
+}
 
-const initialTool = location.hash.slice(1);
-showTool(toolNames.includes(initialTool) ? initialTool : 'palette', false);
-renderPalette();
+function toolFromLink(href) {
+  const clean = (href || '').replace(/^#/, '').replace(/^\.?\//, '').replace(/\.html$/, '');
+  return toolNames.includes(clean) ? clean : 'palette';
+}
 
-const brand = $('.brand');
-if (brand) {
-  brand.addEventListener('click', (event) => {
-    event.preventDefault();
-    showTool('palette', true);
-    window.scrollTo(0, 0);
+if (isWeb) {
+  window.addEventListener('popstate', () => {
+    showTool(toolFromPathname(location.pathname) || 'palette', false);
+  });
+} else {
+  window.addEventListener('hashchange', () => {
+    const name = location.hash.slice(1);
+    if (toolNames.includes(name)) showTool(name, false);
   });
 }
+
+let initialTool = 'palette';
+let returnTo = null;
+try {
+  returnTo = sessionStorage.getItem('budes:return');
+  sessionStorage.removeItem('budes:return');
+} catch (error) {}
+
+if (returnTo) {
+  try {
+    const url = new URL(returnTo, location.href);
+    const name = toolFromPathname(url.pathname);
+    if (name) {
+      initialTool = name;
+      history.replaceState(null, '', url.pathname + url.search);
+    }
+  } catch (error) {}
+} else if (isWeb) {
+  const pathName = toolFromPathname(location.pathname);
+  const hashName = toolNames.includes(location.hash.slice(1)) ? location.hash.slice(1) : null;
+  const name = pathName || hashName;
+  if (name) {
+    initialTool = name;
+    history.replaceState(null, '', `./${name}`);
+  }
+} else {
+  const name = location.hash.slice(1);
+  initialTool = toolNames.includes(name) ? name : 'palette';
+}
+
+showTool(initialTool, false);
+renderPalette();
+
+if (isWeb) {
+  const brandLink = $('.brand');
+  if (brandLink) brandLink.setAttribute('href', './palette');
+  $$('.footer-links a').forEach((link) => {
+    link.setAttribute('href', `./${toolFromLink(link.getAttribute('href'))}`);
+  });
+}
+
+document.querySelectorAll('.brand, .footer-links a').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    showTool(toolFromLink(link.getAttribute('href')), true);
+    window.scrollTo(0, 0);
+  });
+});
