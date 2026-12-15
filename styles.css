@@ -928,10 +928,27 @@ input[type="range"] {
   }
 
   .gradient-preview {
-    flex: 1 1 auto;
-    height: auto;
-    min-height: 280px;
-  }
+      flex: 1 1 auto;
+      height: auto;
+      min-height: 280px;
+    }
+
+    #panel-gradient .controls {
+      padding: var(--space-md);
+    }
+
+    #panel-gradient .control-group {
+      margin-bottom: var(--space-md);
+    }
+
+    #panel-gradient .preset-row {
+      margin: var(--space-xs) 0 var(--space-md);
+    }
+
+    #panel-gradient .preset-row button {
+      font-size: var(--text-xs);
+      padding-inline: var(--space-xs);
+    }
 
   .tool-panel .tool-frame {
     position: relative;
