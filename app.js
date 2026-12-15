@@ -525,11 +525,6 @@ function toolFromPathname(pathname) {
   return toolNames.includes(name) ? name : null;
 }
 
-function toolFromLink(href) {
-  const clean = (href || '').replace(/^#/, '').replace(/^\.?\//, '').replace(/\.html$/, '');
-  return toolNames.includes(clean) ? clean : 'palette';
-}
-
 if (isWeb) {
   window.addEventListener('popstate', () => {
     showTool(toolFromPathname(location.pathname) || 'palette', false);
@@ -583,15 +578,13 @@ renderPalette();
 if (isWeb) {
   const brandLink = $('.brand');
   if (brandLink) brandLink.setAttribute('href', './palette');
-  $$('.footer-links a').forEach((link) => {
-    link.setAttribute('href', `./${toolFromLink(link.getAttribute('href'))}`);
-  });
 }
 
-document.querySelectorAll('.brand, .footer-links a').forEach((link) => {
-  link.addEventListener('click', (event) => {
+const brand = $('.brand');
+if (brand) {
+  brand.addEventListener('click', (event) => {
     event.preventDefault();
-    showTool(toolFromLink(link.getAttribute('href')), true);
+    showTool('palette', true);
     window.scrollTo(0, 0);
   });
-});
+}
